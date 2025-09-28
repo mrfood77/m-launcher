@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from 'next/script';
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,12 +25,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Google AdSense script - replace client ID if needed */}
-        <Script
+        {/* Google AdSense script (raw) - replace client ID if needed */}
+        <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3116021314227192"
           crossOrigin="anonymous"
-        />
+        ></script>
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
@@ -48,9 +47,7 @@ export default function RootLayout({
           data-ad-format="auto"
         ></ins>
 
-        <Script id="ads-init">
-          {`(adsbygoogle = window.adsbygoogle || []).push({})`}
-        </Script>
+        <script dangerouslySetInnerHTML={{ __html: "(adsbygoogle = window.adsbygoogle || []).push({})" }} />
       </body>
     </html>
   );
